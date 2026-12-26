@@ -2,9 +2,9 @@
 
 **Rain empties the street. MƯA pays the vendor.**
 
-MƯA (Vietnamese for "rain") is rain cover for street vendors and delivery riders in Vietnam. When a city gets 20 mm of rain in a day, every covered person there gets 100,000 VND in USDC on Solana the next morning. Nobody files a claim.
+MƯA (Vietnamese for "rain") is rain cover for street vendors and delivery riders in Vietnam. When a city gets 20 mm of rain in a day, every covered person there gets 100,000 VND in USDC on Solana the next morning. There is no claim form.
 
-Try it: **https://mua-rain.fly.dev**. Press *Watch a payout land*. It needs no wallet or login. There is also a [pitch deck](https://mua-rain.fly.dev/deck.html).
+Try it: **https://mua-rain.fly.dev**. Press *Watch a payout land*. It needs no wallet or login. The page is also in [Vietnamese](https://mua-rain.fly.dev/vi), and there is a [pitch deck](https://mua-rain.fly.dev/deck).
 
 ![A rain gauge reading 32.8 mm in Đà Nẵng above a printed payout receipt](docs/payout.png)
 
@@ -15,7 +15,7 @@ This is a devnet demo with test tokens. It is not insurance, and no vendor has b
 - See today's rain and forecast for Đà Nẵng, Huế, Hồ Chí Minh City and Hà Nội.
 - See what a week of cover costs in each city and month, priced from ten years of rain.
 - Write a cover, pay its premium and replay a past rain day. The premium and the payout are real SPL token transfers on Solana devnet.
-- Open any transfer on Solscan. The memo on each payout names the cover and the rain day.
+- Open any transfer on Solana Explorer. The memo on each payout names the cover and the rain day.
 
 A replay is labelled as a replay everywhere, including on chain (`mua:sim-payout:…`). Live payouts use `mua:payout:…`.
 
@@ -29,7 +29,7 @@ A replay is labelled as a replay everywhere, including on chain (`mua:sim-payout
 
 **Waiting period.** Cover starts on the seventh day after payment and lasts seven days, so nobody can buy it the night before a storm. ([`lib/policy.mjs`](lib/policy.mjs))
 
-**Settlement.** `POST /api/settle` checks every cover that is due and pays the rain days it owes. Anyone may call it. A [GitHub Action](.github/workflows/settle.yml) is scheduled for 06:10 and 07:10 Vietnam time, and the server runs it at start and every 30 minutes while awake. Each live payout is sent once. A cover handles one operation at a time and the signature is saved before broadcast. Before it pays, settlement also looks on chain for the same memo in a transfer the pool signed for the exact amount. ([`lib/settlement.mjs`](lib/settlement.mjs))
+**Settlement.** `POST /api/settle` checks every cover that is due and pays the rain days it owes. Anyone may call it. A [GitHub Action](.github/workflows/settle.yml) is scheduled every hour from 06:10 to 10:10 Vietnam time. GitHub can start it late or skip a run; the first scheduled run came at 09:32. The server also runs it at start and every 30 minutes while awake. Each live payout is sent once. A cover handles one operation at a time and the signature is saved before broadcast. Before it pays, settlement also looks on chain for the same memo in a transfer the pool signed for the exact amount. ([`lib/settlement.mjs`](lib/settlement.mjs))
 
 The server is plain Node with no build step.
 
@@ -72,7 +72,7 @@ The keys go into `.env.devnet`, which git ignores.
 - **Devnet only.** The USDC here is a test token with no value.
 - **Not insurance.** Selling this in Vietnam needs a licensed insurer as a partner and a legal review. Neither has started.
 - **Weather model, not a street gauge.** The grid is about 9 km. A downpour on one street can miss it, and a wet reading can pay a dry street.
-- **Payouts wait for the weather service.** The day's total is normally there by 06:00. If it is late, so is the payout.
+- **Payouts can come later than 06:00.** They wait for the day's rain total and for the scheduled job above.
 - **Everyone in a city is paid on the same day.** At these prices, 2025 would have paid out 118% of what it collected in Đà Nẵng. In the two weeks from 6 October 2020, 11 days would have paid. Real cover needs reserves or a reinsurer.
 - **20 mm may be the wrong line.** An October week in Đà Nẵng costs about 188,000 VND. A higher trigger would be cheaper. Vendors have not been asked yet.
 - **The one-week wait may be too short.** Longer forecasts exist, though they are less reliable.
@@ -81,7 +81,7 @@ The keys go into `.env.devnet`, which git ignores.
 
 ## Sources
 
-- Rain, including the files in `seed/`: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Its free API is for non-commercial use.
+- Rain, including the files in `seed/`: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its free API is for non-commercial use.
 - Currency: [Exchange Rate API](https://www.exchangerate-api.com).
 - Street vendors in Hồ Chí Minh City: [StreetNet International, *Weathering the Change*](https://streetnet.org.za/document/weathering-the-change-how-street-vendors-are-shaping-their-future-in-the-face-of-climate-challenges-in-asean/), 2025, Vietnam case study.
 - Outdoor workers' income: [NatCen working paper WP2026/1](https://doi.org/10.68206/wtncwp1).

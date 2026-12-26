@@ -16,6 +16,8 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const REQUESTS_PER_HOUR = 90;
 const SETTLE_EVERY_MS = 30 * 60_000;
+const POOL_FRESH_MS = 30_000;
+const PAGES = { '/': '/index.html', '/vi': '/vi.html', '/deck': '/deck.html' };
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
@@ -24,6 +26,7 @@ const MIME = {
 const settlement = createSettlement({ chain, store, dailyTotals, triggerDays });
 const started = Date.now();
 const requests = new Map();
+let pool = null;
 
 // Applies to everything that reaches Solana. Addresses stay in memory and are dropped every hour.
 function limit(req) {
@@ -61,7 +64,10 @@ const routes = {
     cities: CITIES.map(({ slug, name }) => ({ slug, name })), payoutTiersVnd: PAYOUT_TIERS_VND, defaultPayoutVnd: DEFAULT_PAYOUT_VND,
     thresholdMm: THRESHOLD_MM,
   }),
-  'GET /api/pool': () => chain.poolState(),
+  'GET /api/pool': async () => {
+    if (!pool || Date.now() - pool.at > POOL_FRESH_MS) pool = { at: Date.now(), ...await chain.poolState() };
+    return pool;
+  },
   'GET /api/receipts': (q) => ({ items: store.getFeed(Math.min(50, Number(q.get('limit')) || 12)).map(withLinks), lastSettlement: settlement.lastRun() }),
   'GET /api/verify': (q) => chain.verifySignature(q.get('signature') || ''),
   'POST /api/settle': () => settlement.settleAll(),
@@ -110,7 +116,7 @@ async function handleApi(req, res, url) {
 }
 
 function serveFile(req, res, pathname) {
-  const file = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : path.normalize(pathname));
+  const file = path.join(PUBLIC_DIR, path.normalize(PAGES[pathname] || pathname));
   const type = MIME[path.extname(file)];
   if (!type || !file.startsWith(PUBLIC_DIR + path.sep) || !fs.existsSync(file)) throw new HttpError(404, 'Not found.');
   const longLived = /\.(woff2|png|svg)$/.test(file);

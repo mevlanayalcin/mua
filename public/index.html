@@ -14,6 +14,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://mua-rain.fly.dev/">
+  <link rel="alternate" hreflang="vi" href="https://mua-rain.fly.dev/vi">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/BeVietnamPro-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BeVietnamPro-900-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,6 +37,7 @@
       <a href="#limits">Limits</a>
     </nav>
     <span class="label">Devnet demo. Test tokens. Not insurance.</span>
+    <a class="source" href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a>
     <a class="source" href="https://github.com/mevlanayalcin/mua">Source</a>
   </header>
 
@@ -42,8 +45,8 @@
     <section class="hero">
       <div class="pitch">
         <p class="mark" aria-hidden="true">MƯA<i>.</i></p>
-        <h1>Rain empties the street. MƯA pays the vendor.</h1>
-        <p class="lede">A day of rain can cost a street vendor or rider the day’s income. When their city gets <b>20 mm in a day</b>, each covered person gets <b>100,000 VND</b> in USDC on Solana the next morning. Nobody files a claim.</p>
+        <h1><span>Rain empties the street.</span> <span>MƯA pays the vendor.</span></h1>
+        <p class="lede">A day of rain can cost a street vendor or rider the day’s income. When their city gets <b>20 mm in a day</b>, each covered person gets <b>100,000 VND</b> in USDC on Solana the next morning. No claim form.</p>
         <button class="cta" id="run" type="button">Watch a payout land</button>
         <p class="hint">Replays a real rain day in Đà Nẵng and sends it as a Solana devnet transaction. No wallet needed.</p>
       </div>
@@ -164,7 +167,7 @@
         <li><b>Devnet only.</b> The USDC here is a test token with no value. No vendor is covered and nobody has been paid real money.</li>
         <li><b>Not insurance.</b> Selling this in Vietnam needs a licensed insurer as a partner and a legal review. Neither has started.</li>
         <li><b>Weather model, not a street gauge.</b> Price and payout both read ECMWF IFS rain for the city centre, on a grid of about 9 km. A downpour on one street can miss it, and a wet reading can pay a dry street.</li>
-        <li><b>Payouts wait for the weather service.</b> The day’s total is normally there by 06:00. If it is late, so is the payout. The first total we read counts, even if it is corrected later.</li>
+        <li><b>Payouts can come later than 06:00.</b> They wait for the day’s rain total and for a scheduled job. The first scheduled run came at 09:32. The first total we read counts, even if it is corrected later.</li>
         <li><b>Everyone in a city is paid on the same day.</b> A wet fortnight drains the pool, so real cover needs reserves or a reinsurer.</li>
         <li><b>20 mm may be the wrong line.</b> In the wet months a week costs a noticeable part of a vendor’s income. A higher trigger would be cheaper. Vendors have to tell us which they want.</li>
         <li><b>The one-week wait may be too short.</b> Longer forecasts exist, though they are less reliable.</li>
@@ -175,10 +178,10 @@
   </main>
 
   <footer>
-    <span>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0</span>
+    <span>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
     <span><a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></span>
     <span><a href="https://github.com/mevlanayalcin/mua">MIT licensed source</a></span>
-    <span><a href="/deck.html">Pitch deck</a></span>
+    <span><a href="/deck">Pitch deck</a></span>
   </footer>
   <script src="/app.js" type="module"></script>
 </body>

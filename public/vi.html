@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MƯA: gói ngày mưa cho người bán hàng rong</title>
+  <meta name="description" content="Khi thành phố có 20 mm mưa trong một ngày, người bán hàng rong và tài xế đã mua gói nhận 100.000 đồng bằng USDC trên Solana vào sáng hôm sau. Bản demo trên devnet.">
+  <meta name="theme-color" content="#06121b">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mua-rain.fly.dev/vi">
+  <meta property="og:title" content="Mưa thì vắng khách. MƯA trả tiền cho người bán.">
+  <meta property="og:description" content="Một ngày đạt 20 mm mưa, người bán đã mua gói nhận 100.000 đồng trên Solana, không cần làm hồ sơ. Bản demo trên devnet.">
+  <meta property="og:image" content="https://mua-rain.fly.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://mua-rain.fly.dev/">
+  <link rel="alternate" hreflang="vi" href="https://mua-rain.fly.dev/vi">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/BeVietnamPro-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BeVietnamPro-900-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BeVietnamPro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="#top">MƯA<i>.</i></a>
+    <nav aria-label="Các phần">
+      <a href="#today">Hôm nay</a>
+      <a href="#price">Giá</a>
+      <a href="#try">Dùng thử</a>
+      <a href="#receipts">Biên nhận</a>
+      <a href="#why">Vì sao</a>
+      <a href="#limits">Giới hạn</a>
+    </nav>
+    <span class="label">Demo devnet. Token thử nghiệm. Không phải bảo hiểm.</span>
+    <a class="source" href="/" hreflang="en" lang="en">English</a>
+    <a class="source" href="https://github.com/mevlanayalcin/mua">Mã nguồn</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="pitch">
+        <p class="mark" aria-hidden="true">MƯA<i>.</i></p>
+        <h1><span>Mưa thì vắng khách.</span> <span>MƯA trả tiền cho người bán.</span></h1>
+        <p class="lede">Một ngày mưa có thể lấy mất cả ngày thu nhập của người bán hàng rong hay tài xế. Khi thành phố của họ có <b>20 mm mưa trong một ngày</b>, mỗi người đã mua gói nhận <b>100.000 đồng</b> bằng USDC trên Solana vào sáng hôm sau. Không cần làm hồ sơ.</p>
+        <button class="cta" id="run" type="button">Xem một lần chi trả</button>
+        <p class="hint">Mô phỏng một ngày mưa có thật ở Đà Nẵng và gửi token thử nghiệm bằng một giao dịch trên Solana devnet. Bạn không cần ví.</p>
+      </div>
+
+      <div class="machine" id="machine">
+        <div class="instrument">
+          <div class="tube" aria-hidden="true">
+            <div class="scale"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+            <div class="glass"><div class="forecast" id="tube-forecast"></div><div class="water" id="tube-water"></div><div class="trigger"></div></div>
+          </div>
+          <div class="reading" aria-live="polite">
+            <p class="mode" id="mode">Đang đọc số liệu</p>
+            <p class="place" id="place">Đà Nẵng</p>
+            <p class="big"><span id="mm">0,0</span><small>mm</small></p>
+            <p class="what" id="what">từ đầu ngày</p>
+            <div class="outlook" id="outlook"></div>
+          </div>
+        </div>
+        <div class="slot" aria-hidden="true"></div>
+        <div class="paper" id="hero-paper" hidden></div>
+      </div>
+    </section>
+
+    <section id="today">
+      <h2>Mưa hôm nay</h2>
+      <p class="intro">Đủ 20 mm trước nửa đêm là được chi trả. <span id="clock"></span></p>
+      <div class="scroll"><table class="bulletin">
+        <thead><tr><th>Thành phố</th><th>Từ đầu ngày</th><th>Dự báo cả ngày</th><th>Ngày mai</th><th>Ngày 20 mm gần nhất</th></tr></thead>
+        <tbody id="bulletin"></tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Chỉ một quy tắc</h2>
+      <ol class="rule">
+        <li><h3>Chọn thành phố và mức chi trả</h3><p>50.000, 100.000 hoặc 200.000 đồng cho mỗi ngày đạt 20 mm.</p></li>
+        <li><h3>Đóng phí theo tuần</h3><p>Mỗi lần đóng phí có hiệu lực bảy ngày, bắt đầu sau một tuần. Nhờ vậy không ai có thể mua ngay trước hôm bão.</p></li>
+        <li><h3>Sáng dậy là nhận tiền</h3><p>Từ 6 giờ sáng, chúng tôi đọc tổng lượng mưa của ngày hôm trước. Nếu đạt 20 mm, mỗi người đã mua gói ở thành phố đó được trả một lần, kèm biên nhận công khai.</p></li>
+      </ol>
+    </section>
+
+    <section id="price">
+      <h2>Giá tính từ mười năm mưa</h2>
+      <p class="intro">Ngày nào đạt 20 mm cũng được trả, nên một tuần có thể được trả tới bảy lần. Giá tùy vào việc tuần đó thường mưa nhiều hay ít kể từ năm 2017.</p>
+      <div class="switch" id="tiers" role="group" aria-label="Mức chi trả cho mỗi ngày mưa"></div>
+      <div class="pricing">
+        <table class="prices">
+          <thead><tr><th>Thành phố</th><th>Ngày mưa mỗi năm</th><th id="week">Tuần tới</th></tr></thead>
+          <tbody id="prices"></tbody>
+        </table>
+        <figure>
+          <figcaption><b id="chart-title">Giá một tuần, theo tháng</b><span>nghìn đồng</span></figcaption>
+          <div class="months" id="months"></div>
+        </figure>
+      </div>
+      <p class="note" id="pool"></p>
+      <p class="note">Số ngày mưa dự kiến trong tuần, nhân với mức chi trả, cộng 25%. Mỗi tuần tối thiểu 5.000 đồng. USDC theo tỷ giá hôm nay<span id="rate"></span>.</p>
+    </section>
+
+    <section id="try">
+      <h2>Tự mua gói cho một người bán</h2>
+      <div class="desk">
+        <form id="form">
+          <label>Người bán<input id="vendor" maxlength="40" minlength="2" required value="Cô Lan, bánh mì"></label>
+          <label>Thành phố<select id="city"></select></label>
+          <label>Mức chi trả cho mỗi ngày mưa<select id="payout"></select></label>
+          <p class="note" id="offer"></p>
+          <button class="cta" type="submit">Tạo gói</button>
+          <p class="note">Cô Lan là ví dụ, không có thật. Tên bạn nhập chỉ nằm trong trình duyệt của bạn.</p>
+        </form>
+        <div>
+          <div class="paper blank" id="form-paper"><p>Biên nhận sẽ in ở đây.</p></div>
+          <div class="actions" id="actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="receipts">
+      <h2>Giao dịch nào cũng có biên nhận</h2>
+      <p class="intro">Đây là các lần đóng phí và chi trả của bản demo. Ghi chú trên mỗi lần chi trả nêu mã gói và ngày mưa.</p>
+      <div class="scroll"><table class="ledger">
+        <thead><tr><th>Loại</th><th>Thành phố</th><th>Ngày mưa</th><th>Số tiền</th><th>Xác nhận trong</th><th>Giao dịch</th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table></div>
+      <p class="note" id="settlement"></p>
+    </section>
+
+    <section id="why">
+      <h2>Ai mất thu nhập khi trời mưa</h2>
+      <div class="facts">
+        <div><b>48/48</b><p>người bán thức ăn đường phố được phỏng vấn ở TP. Hồ Chí Minh nói thời tiết cực đoan đã làm hại việc buôn bán của họ. Bão và mưa lớn gây hại nhiều nhất: khách không ra đường, người bán phải nghỉ. <a href="https://streetnet.org.za/document/weathering-the-change-how-street-vendors-are-shaping-their-future-in-the-face-of-climate-challenges-in-asean/">StreetNet, 2025</a></p></div>
+        <div><b>7,34 triệu đồng</b><p>là thu nhập trung bình mỗi tháng trong một khảo sát năm 2024 với 396 người lao động ngoài trời ở bốn thành phố. Tính 26 ngày công, 100.000 đồng bằng khoảng một phần ba ngày. <a href="https://doi.org/10.68206/wtncwp1">NatCen, 2026</a></p></div>
+        <div><b>400.000</b><p>tài xế công nghệ và giao hàng đang làm việc ở TP. Hồ Chí Minh, thị trường đầu tiên. <a href="https://www.sggp.org.vn/be-do-an-sinh-cho-lao-dong-tu-do-bai-2-trach-nhiem-tu-nhieu-phia-post880923.html">Sài Gòn Giải Phóng, 11/2026</a><span id="market"></span></p></div>
+      </div>
+
+      <h3>Hiện đã có gì</h3>
+      <div class="scroll"><table class="compare">
+        <thead><tr><th></th><th>Bảo hiểm chỉ số thời tiết của Igloo và PVI</th><th>MƯA</th></tr></thead>
+        <tbody>
+          <tr><th>Dành cho</th><td>Nông dân trồng lúa ở tám tỉnh Đồng bằng sông Cửu Long</td><td>Người bán hàng rong và tài xế ở bốn thành phố</td></tr>
+          <tr><th>Tính theo</th><td>Hecta, tối thiểu 0,1 ha</td><td>Một người, một tuần</td></tr>
+          <tr><th>Điều kiện</th><td>Mưa quá ít hoặc quá nhiều trong vụ</td><td>Một ngày đạt 20 mm</td></tr>
+          <tr><th>Chi trả</th><td>Tối đa 127,50 USD mỗi hecta khi mưa quá nhiều</td><td>50.000 đến 200.000 đồng cho mỗi ngày mưa</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Số liệu về Igloo và PVI lấy từ đợt thí điểm năm 2022, <a href="https://microinsurancenetwork.org/posts/index-insurance-in-vietnam-a-new-case-for-blockchain">theo Microinsurance Network</a>.</p>
+
+      <div class="trio">
+        <div><h3>Vì sao dùng Solana</h3><p>Mỗi lần chi trả chỉ khoảng 3,85 USDC, nên phí gửi phải gần như bằng không. Ở đây phí là 0,000005 SOL, và ai cũng có thể đối chiếu ghi chú với số liệu mưa.</p></div>
+        <div><h3>Đến với người bán bằng cách nào</h3><p>Qua những tổ chức đã quen biết họ. Nơi đầu tiên tôi muốn hỏi là <a href="https://cep.org.vn">CEP</a>, tổ chức tài chính vi mô của công đoàn, đặt tại TP. Hồ Chí Minh. Tháng 9/2026, CEP có <a href="https://dttc.sggp.org.vn/giup-cong-nhan-thoat-vong-xoay-tin-dung-den-post139336.html">289.237 khách hàng</a>. Chúng tôi chưa trao đổi với nhau.</p></div>
+        <div><h3>Ai đang làm</h3><p>Mevlana Yalcin, làm một mình với công cụ lập trình AI. Cũng trong tháng 12/2026: <a href="https://github.com/mevlanayalcin/clearpay-solana">ClearPay</a>, <a href="https://github.com/mevlanayalcin/squadguard">SquadGuard</a> và <a href="https://github.com/mevlanayalcin/tailproof">TailProof</a>, đều trên Solana. Tôi cần người bán, tài xế và một công ty bảo hiểm ở Việt Nam để cùng thử nghiệm. <a href="https://x.com/birmorvanpir">Nhắn tôi trên X</a>.</p></div>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Giới hạn</h2>
+      <ul class="limits">
+        <li><b>Chỉ chạy trên devnet.</b> USDC ở đây là token thử nghiệm, không có giá trị. Chưa có người bán nào được bảo vệ và chưa ai nhận tiền thật.</li>
+        <li><b>Không phải bảo hiểm.</b> Muốn bán ở Việt Nam phải có một công ty bảo hiểm được cấp phép làm đối tác và phải rà soát pháp lý. Cả hai việc đều chưa bắt đầu.</li>
+        <li><b>Mô hình thời tiết, không phải máy đo trên từng con đường.</b> Giá và chi trả đều đọc lượng mưa của mô hình ECMWF IFS tại trung tâm thành phố, trên lưới khoảng 9 km. Một trận mưa rào ở một con đường có thể không được tính, và chỗ khô vẫn có thể được trả.</li>
+        <li><b>Tiền có thể đến sau 6 giờ sáng.</b> Chi trả phải chờ tổng lượng mưa của ngày và một tác vụ chạy theo lịch. Lần chạy theo lịch đầu tiên là lúc 9 giờ 32 sáng. Con số đầu tiên đọc được là con số áp dụng, kể cả khi sau đó nó được chỉnh lại.</li>
+        <li><b>Cả thành phố được trả cùng một ngày.</b> Hai tuần mưa nhiều sẽ làm cạn quỹ, nên muốn chạy thật phải có dự phòng hoặc tái bảo hiểm.</li>
+        <li><b>20 mm có thể chưa phải mức đúng.</b> Vào mùa mưa, phí một tuần chiếm một phần đáng kể thu nhập của người bán. Mức cao hơn thì phí rẻ hơn. Người bán phải cho chúng tôi biết họ muốn mức nào.</li>
+        <li><b>Chờ một tuần có thể quá ngắn.</b> Vẫn có dự báo dài ngày hơn, dù kém tin cậy hơn.</li>
+        <li><b>Máy chủ của chúng tôi ký lệnh chi trả.</b> Biên nhận là công khai, nhưng quyết định chưa do một chương trình trên Solana đưa ra.</li>
+        <li><b>Chưa kiểm tra danh tính.</b> Một ví demo dùng chung cho mọi người bán, và chưa có gì ngăn một người đăng ký hai lần.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Dữ liệu thời tiết từ <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></span>
+    <span><a href="https://github.com/mevlanayalcin/mua">Mã nguồn, giấy phép MIT</a></span>
+    <span><a href="/deck">Pitch deck (tiếng Anh)</a></span>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

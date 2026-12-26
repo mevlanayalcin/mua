@@ -39,6 +39,7 @@ main, footer { width: min(1180px, 100% - 48px); margin-inline: auto; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; padding: 24px 0 52px; align-items: start; }
 .mark { font-weight: 900; font-size: clamp(104px, 14.6vw, 192px); line-height: 1.08; letter-spacing: -0.065em; margin-left: -0.05em; }
 h1 { font-weight: 800; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.14; letter-spacing: -0.028em; max-width: 17em; text-wrap: balance; }
+h1 span { display: inline-block; }
 .lede { margin: 18px 0 26px; max-width: 33em; color: var(--mute); }
 p { text-wrap: pretty; }
 .lede b { color: var(--ink); }
@@ -87,6 +88,9 @@ p { text-wrap: pretty; }
 .line { animation: feed 0.22s ease-out; }
 @keyframes feed { from { opacity: 0; margin-top: -26px; } }
 .row { display: grid; grid-template-columns: 70px auto 1fr; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed #14232d44; }
+[lang='vi'] .row { grid-template-columns: 76px auto 1fr; gap: 7px; }
+[lang='vi'] .row em { font-size: 13px; }
+.row span { white-space: nowrap; }
 .row span, .row em { color: var(--faint); font-style: normal; }
 .row em { text-align: right; font-size: 14px; }
 .row b { white-space: nowrap; }
@@ -170,15 +174,17 @@ footer { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 26px 0 48px; b
   main, footer { width: calc(100% - 36px); }
   .bar { flex-wrap: wrap; gap: 0 16px; padding: 9px 18px; }
   .source { margin-left: auto; }
+  .source + .source { margin-left: 0; }
   .label { order: 3; width: 100%; margin: 4px 0 0; border: 0; padding: 0; font-size: 13px; color: var(--mute); }
   .hero { padding-top: 14px; }
   .instrument { grid-template-columns: 84px 1fr; gap: 18px; padding: 18px 16px; }
   .big { font-size: 62px; }
   .paper { margin-inline: 12px; padding-inline: 16px; }
-  .row { grid-template-columns: 72px 1fr; }
+  .row, [lang='vi'] .row { grid-template-columns: 80px 1fr; }
   .row em { grid-column: 2; text-align: left; }
-  .proof { max-width: 150px; }
-  .stamp { bottom: 30px; right: 10px; font-size: 17px; }
+  .proof { max-width: none; }
+  .paper:has(.stamp) { padding-bottom: 74px; }
+  .stamp { bottom: 22px; right: 14px; }
   .rule, .facts, .trio { grid-template-columns: 1fr; gap: 26px; }
   .limits { columns: 1; }
   .track, .bulletin :is(th, td):nth-child(n + 4) { display: none; }

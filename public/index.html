@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MƯA: rain cover for Vietnam's street vendors</title>
+  <meta name="description" content="When a city gets 20 mm of rain in a day, covered street vendors and riders get 100,000 VND in USDC on Solana the next morning. Devnet demo.">
+  <meta name="theme-color" content="#06121b">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mua-rain.fly.dev/">
+  <meta property="og:title" content="Rain empties the street. MƯA pays the vendor.">
+  <meta property="og:description" content="20 mm of rain in a day pays a covered vendor 100,000 VND on Solana, with no claim form. Devnet demo.">
+  <meta property="og:image" content="https://mua-rain.fly.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/BeVietnamPro-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BeVietnamPro-900-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="#top">MƯA<i>.</i></a>
+    <nav aria-label="Sections">
+      <a href="#today">Today</a>
+      <a href="#price">Price</a>
+      <a href="#try">Try it</a>
+      <a href="#receipts">Receipts</a>
+      <a href="#why">Why</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <span class="label">Devnet demo. Test tokens. Not insurance.</span>
+    <a class="source" href="https://github.com/mevlanayalcin/mua">Source</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="pitch">
+        <p class="mark" aria-hidden="true">MƯA<i>.</i></p>
+        <h1>Rain empties the street. MƯA pays the vendor.</h1>
+        <p class="lede">A day of rain can cost a street vendor or rider the day’s income. When their city gets <b>20 mm in a day</b>, each covered person gets <b>100,000 VND</b> in USDC on Solana the next morning. Nobody files a claim.</p>
+        <button class="cta" id="run" type="button">Watch a payout land</button>
+        <p class="hint">Replays a real rain day in Đà Nẵng and sends it as a Solana devnet transaction. No wallet needed.</p>
+      </div>
+
+      <div class="machine" id="machine">
+        <div class="instrument">
+          <div class="tube" aria-hidden="true">
+            <div class="scale"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+            <div class="glass"><div class="forecast" id="tube-forecast"></div><div class="water" id="tube-water"></div><div class="trigger"></div></div>
+          </div>
+          <div class="reading" aria-live="polite">
+            <p class="mode" id="mode">Reading the gauge</p>
+            <p class="place" id="place">Đà Nẵng</p>
+            <p class="big"><span id="mm">0.0</span><small>mm</small></p>
+            <p class="what" id="what">so far today</p>
+            <div class="outlook" id="outlook"></div>
+          </div>
+        </div>
+        <div class="slot" aria-hidden="true"></div>
+        <div class="paper" id="hero-paper" hidden></div>
+      </div>
+    </section>
+
+    <section id="today">
+      <h2>Today's rain</h2>
+      <p class="intro">20 mm by midnight pays. <span id="clock"></span></p>
+      <div class="scroll"><table class="bulletin">
+        <thead><tr><th>City</th><th>So far today</th><th>Forecast for today</th><th>Tomorrow</th><th>Last 20 mm day</th></tr></thead>
+        <tbody id="bulletin"></tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>One rule</h2>
+      <ol class="rule">
+        <li><h3>Pick a city and a payout</h3><p>50,000, 100,000 or 200,000 VND for every day that reaches 20 mm.</p></li>
+        <li><h3>Pay by the week</h3><p>One premium buys seven days of cover. They start a week later, so nobody can buy the night before a storm.</p></li>
+        <li><h3>Wake up to the payout</h3><p>From 06:00 we read the finished day’s total. If it reached 20 mm, every covered vendor in that city is paid once, with a public receipt.</p></li>
+      </ol>
+    </section>
+
+    <section id="price">
+      <h2>Priced from ten years of rain</h2>
+      <p class="intro">Every day that reaches 20 mm pays, so one week can pay up to seven times. The price follows how wet that week has been since 2017.</p>
+      <div class="switch" id="tiers" role="group" aria-label="Payout for each rain day"></div>
+      <div class="pricing">
+        <table class="prices">
+          <thead><tr><th>City</th><th>Rain days a year</th><th id="week">Next week</th></tr></thead>
+          <tbody id="prices"></tbody>
+        </table>
+        <figure>
+          <figcaption><b id="chart-title">A week of cover, by month</b><span>thousand VND</span></figcaption>
+          <div class="months" id="months"></div>
+        </figure>
+      </div>
+      <p class="note" id="pool"></p>
+      <p class="note">Expected rain days in the week, times the payout, plus 25%. A week costs at least 5,000 VND. USDC at today’s rate<span id="rate"></span>.</p>
+    </section>
+
+    <section id="try">
+      <h2>Cover a vendor yourself</h2>
+      <div class="desk">
+        <form id="form">
+          <label>Vendor<input id="vendor" maxlength="40" minlength="2" required value="Cô Lan, bánh mì"></label>
+          <label>City<select id="city"></select></label>
+          <label>Payout for each rain day<select id="payout"></select></label>
+          <p class="note" id="offer"></p>
+          <button class="cta" type="submit">Write the cover</button>
+          <p class="note">Cô Lan is an invented example. The name you type stays in your browser.</p>
+        </form>
+        <div>
+          <div class="paper blank" id="form-paper"><p>The receipt prints here.</p></div>
+          <div class="actions" id="actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="receipts">
+      <h2>Every transfer has a receipt</h2>
+      <p class="intro">Premiums and payouts sent by this demo. The memo on each payout names the cover and the rain day.</p>
+      <div class="scroll"><table class="ledger">
+        <thead><tr><th>What</th><th>City</th><th>Rain day</th><th>Amount</th><th>Confirmed in</th><th>Transaction</th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table></div>
+      <p class="note" id="settlement"></p>
+    </section>
+
+    <section id="why">
+      <h2>Who loses the day</h2>
+      <div class="facts">
+        <div><b>48 of 48</b><p>street food vendors interviewed in Hồ Chí Minh City said extreme weather had hurt their business. Typhoons and heavy rain did the most damage: customers stay home and vendors stop selling. <a href="https://streetnet.org.za/document/weathering-the-change-how-street-vendors-are-shaping-their-future-in-the-face-of-climate-challenges-in-asean/">StreetNet, 2025</a></p></div>
+        <div><b>7.34M VND</b><p>was the average monthly income in a 2024 survey of 396 outdoor workers in four cities. At 26 working days, 100,000 VND is about a third of a day. <a href="https://doi.org/10.68206/wtncwp1">NatCen, 2026</a></p></div>
+        <div><b>400,000</b><p>ride-hailing and delivery drivers work in Hồ Chí Minh City, the first market. <a href="https://www.sggp.org.vn/be-do-an-sinh-cho-lao-dong-tu-do-bai-2-trach-nhiem-tu-nhieu-phia-post880923.html">Sài Gòn Giải Phóng, Nov 2026</a><span id="market"></span></p></div>
+      </div>
+
+      <h3>What exists today</h3>
+      <div class="scroll"><table class="compare">
+        <thead><tr><th></th><th>Weather index cover by Igloo and PVI</th><th>MƯA</th></tr></thead>
+        <tbody>
+          <tr><th>For</th><td>Rice farmers in eight Mekong Delta provinces</td><td>Street vendors and riders in four cities</td></tr>
+          <tr><th>Unit</th><td>Hectare, 0.1 ha minimum</td><td>One person, one week</td></tr>
+          <tr><th>Trigger</th><td>Too little or too much rain in a growing season</td><td>One day with 20 mm</td></tr>
+          <tr><th>Pays</th><td>Up to 127.50 USD per hectare for excess rain</td><td>50,000 to 200,000 VND for each rain day</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Igloo and PVI figures are from their 2022 pilot, <a href="https://microinsurancenetwork.org/posts/index-insurance-in-vietnam-a-new-case-for-blockchain">as described by the Microinsurance Network</a>.</p>
+
+      <div class="trio">
+        <div><h3>Why Solana</h3><p>A payout is about 3.85 USDC, so sending it has to cost almost nothing. Here it costs 0.000005 SOL, and anyone can match the memo to the weather record.</p></div>
+        <div><h3>How it reaches people</h3><p>Through groups that already know them. The first I want to ask is <a href="https://cep.org.vn">CEP</a>, the trade-union microfinance lender based in Hồ Chí Minh City. It had <a href="https://dttc.sggp.org.vn/giup-cong-nhan-thoat-vong-xoay-tin-dung-den-post139336.html">289,237 clients</a> in September 2026. We have not spoken yet.</p></div>
+        <div><h3>Who is building it</h3><p>Mevlana Yalcin, working alone with AI coding tools. Also from December 2026: <a href="https://github.com/mevlanayalcin/clearpay-solana">ClearPay</a>, <a href="https://github.com/mevlanayalcin/squadguard">SquadGuard</a> and <a href="https://github.com/mevlanayalcin/tailproof">TailProof</a>, all on Solana. I need vendors, riders and an insurer in Vietnam to test this with. <a href="https://x.com/birmorvanpir">Message me on X</a>.</p></div>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Limits</h2>
+      <ul class="limits">
+        <li><b>Devnet only.</b> The USDC here is a test token with no value. No vendor is covered and nobody has been paid real money.</li>
+        <li><b>Not insurance.</b> Selling this in Vietnam needs a licensed insurer as a partner and a legal review. Neither has started.</li>
+        <li><b>Weather model, not a street gauge.</b> Price and payout both read ECMWF IFS rain for the city centre, on a grid of about 9 km. A downpour on one street can miss it, and a wet reading can pay a dry street.</li>
+        <li><b>Payouts wait for the weather service.</b> The day’s total is normally there by 06:00. If it is late, so is the payout. The first total we read counts, even if it is corrected later.</li>
+        <li><b>Everyone in a city is paid on the same day.</b> A wet fortnight drains the pool, so real cover needs reserves or a reinsurer.</li>
+        <li><b>20 mm may be the wrong line.</b> In the wet months a week costs a noticeable part of a vendor’s income. A higher trigger would be cheaper. Vendors have to tell us which they want.</li>
+        <li><b>The one-week wait may be too short.</b> Longer forecasts exist, though they are less reliable.</li>
+        <li><b>Our server signs the payouts.</b> The receipts are public, but the decision is not made by a Solana program yet.</li>
+        <li><b>No identity check.</b> One shared demo wallet stands in for every vendor, and nothing stops someone enrolling twice.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0</span>
+    <span><a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></span>
+    <span><a href="https://github.com/mevlanayalcin/mua">MIT licensed source</a></span>
+    <span><a href="/deck.html">Pitch deck</a></span>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

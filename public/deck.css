@@ -1,16 +1,18 @@
 :root { --night: #06121b; --line: #234353; --ink: #f2efe6; --mute: #a4bccb; --rain: #63e6da; --lamp: #ff6b2c; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: min(1.25vw, 2.222vh); scroll-snap-type: y mandatory; background: var(--night); }
-body { color: var(--ink); font: 400 1.44rem/1.5 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-section { position: relative; width: 80rem; min-height: 100vh; margin: 0 auto; padding: 4.4rem 5rem 4rem; display: flex; flex-direction: column; gap: 2.4rem; scroll-snap-align: start; overflow: hidden; }
+body { color: var(--ink); font: 400 1.44rem/1.5 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased; counter-reset: page; }
+section { position: relative; width: 80rem; min-height: 100vh; margin: 0 auto; padding: 4.4rem 5rem 4rem; display: flex; flex-direction: column; gap: 2.4rem; scroll-snap-align: start; overflow: hidden; counter-increment: page; }
 section + section::before { content: ''; position: absolute; top: 0; left: 5rem; right: 5rem; border-top: 1px solid var(--line); }
+section + section::after { content: counter(page) ' / 10'; position: absolute; right: 5rem; bottom: 1.7rem; font: 400 1rem 'IBM Plex Mono', monospace; letter-spacing: -0.04em; color: var(--mute); }
 a { color: inherit; text-decoration-color: var(--rain); text-underline-offset: 0.2em; }
-p { color: var(--mute); text-wrap: pretty; }
+p, dd { color: var(--mute); text-wrap: pretty; }
 p b, li b { color: var(--ink); font-weight: 600; }
 p + p { margin-top: 0.8rem; }
 h1 { font-weight: 800; font-size: 3.1rem; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; margin: 0.6rem 0 1.6rem; }
 h2 { font-weight: 800; font-size: 3.7rem; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
 h3 { font-weight: 800; font-size: 1.8rem; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
+:is(p, ul, dl) + h3 { margin-top: 1.5rem; }
 cite { display: block; font-style: normal; font-size: 1.12rem; color: var(--mute); margin-top: 0.9rem; }
 
 .cover { flex-direction: row; align-items: center; gap: 4rem; padding-block: 2rem; }
@@ -20,14 +22,19 @@ cite { display: block; font-style: normal; font-size: 1.12rem; color: var(--mute
 .mark i { color: var(--lamp); font-style: normal; }
 .cover .by { margin-top: 2.2rem; font-size: 1.12rem; }
 
-.two, .three, .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+.two, .three, .four, .charts, .split { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; }
 .three { grid-template-columns: repeat(3, 1fr); gap: 3.4rem; }
+.four { grid-template-columns: repeat(4, 1fr); gap: 3rem; }
+.split { grid-template-columns: 1.1fr 1fr; align-items: start; }
 .two > p + p { margin-top: 0; }
 .tight { font-size: 1.32rem; }
 .figure { display: block; font-weight: 800; font-size: 4.4rem; line-height: 1.12; letter-spacing: -0.04em; margin-bottom: 0.8rem; white-space: nowrap; }
 .three .figure { font-size: 3.3rem; }
+.four .figure { font-size: 3.1rem; }
 .figure.small { font: 600 1.62rem/1.4 'IBM Plex Mono', monospace; letter-spacing: -0.04em; padding: 1.35rem 0 0.95rem; color: var(--rain); }
 .wide { max-width: 62rem; font-size: 1.56rem; }
+.fine { max-width: 62rem; font-size: 1.2rem; }
+:is(.wide, .fine) + cite { margin-top: -1.6rem; }
 
 ol, ul { list-style-position: outside; padding-left: 1.7rem; color: var(--mute); }
 li { padding: 0.28rem 0 0.28rem 0.4rem; }
@@ -35,12 +42,32 @@ li::marker { color: var(--ink); font-weight: 600; }
 ul { list-style: none; padding: 0; margin: 0.6rem 0 1rem; }
 ul li { padding-left: 0; }
 table { border-collapse: collapse; width: 100%; font-size: 1.36rem; text-align: left; }
-th, td { padding: 0.72rem 1.4rem 0.72rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+th, td { padding: 0.72rem 1.4rem 0.72rem 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; }
 thead th { font-weight: 600; }
 tbody th { color: var(--mute); width: 8rem; }
 table + cite { margin-top: -1.4rem; }
 
-.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.4rem; height: 15.6rem; margin-top: 0.8rem; border-bottom: 1px solid var(--line); }
+/* The receipt: label and value under hairlines */
+dl { border-top: 1px solid var(--line); }
+dl > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1.2rem; padding: 0.62rem 0; border-bottom: 1px solid var(--line); }
+.receipt h3 { font-weight: 600; font-size: 1.44rem; letter-spacing: 0; }
+.receipt dd { font: 400 1.26rem/1.72 'IBM Plex Mono', monospace; letter-spacing: -0.04em; color: var(--ink); }
+.roles > div { padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.roles b { font-weight: 600; }
+
+/* Other products in muted type, ours in ink under a rain-coloured rule */
+.rivals { font-size: 1.28rem; }
+.rivals thead th { font-weight: 400; color: var(--mute); }
+.rivals tbody th { width: 21rem; font-weight: 600; color: var(--ink); }
+.rivals small { display: block; font-size: 1.08rem; font-weight: 400; color: var(--mute); }
+.rivals td { color: var(--mute); }
+.rivals tr:has(+ .us) :is(th, td) { border-bottom-color: var(--rain); }
+.rivals .us :is(th, td) { font-weight: 600; color: var(--ink); border-bottom: 0; }
+
+.proof p + p { margin-top: 1.25rem; }
+.ask { color: var(--ink); font-size: 1.56rem; }
+
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.4rem; height: 14.4rem; margin-top: 0.8rem; border-bottom: 1px solid var(--line); }
 .months div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 1.06rem; color: var(--mute); }
 .months b { font: 400 1.1rem 'IBM Plex Mono', monospace; letter-spacing: -0.04em; color: var(--ink); margin-bottom: 0.2rem; }
 .months i { width: 100%; background: var(--rain); }
@@ -52,13 +79,16 @@ figcaption b { color: var(--ink); }
   html { font-size: 11.5px; scroll-snap-type: none; }
   section { width: auto; min-height: 0; padding: 3.4rem 1.7rem; }
   section + section::before { left: 1.7rem; right: 1.7rem; }
+  section + section::after { display: none; }
   .cover { flex-direction: column; align-items: stretch; }
   .cover img { width: 100%; }
   .mark { font-size: 9.5rem; }
-  .two, .three, .charts { grid-template-columns: 1fr; gap: 2.4rem; }
+  .two, .three, .four, .charts, .split { grid-template-columns: 1fr; gap: 2.4rem; }
   .figure.small { font-size: 1.36rem; }
-  th, td { padding-right: 0.8rem; vertical-align: top; }
+  th, td { padding-right: 0.8rem; }
   tbody th { width: 5.4rem; }
+  .rivals tbody th { width: 9rem; }
+  dl > div { grid-template-columns: 6.5rem 1fr; }
 }
 @media print {
   @page { size: 1280px 720px; margin: 0; }

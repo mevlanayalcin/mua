@@ -4,7 +4,7 @@
 
 MƯA (Vietnamese for "rain") is rain cover for street vendors and delivery riders in Vietnam. When a city gets 20 mm of rain in a day, every covered person there gets 100,000 VND in USDC on Solana the next morning. There is no claim form.
 
-Try it: **https://mua-rain.fly.dev**. Press *Watch a payout land*. It needs no wallet or login. The page is also in [Vietnamese](https://mua-rain.fly.dev/vi), and there is a [pitch deck](https://mua-rain.fly.dev/deck).
+Try it: **https://mua-rain.fly.dev**. Press *Watch a payout land*. It needs no wallet or login. The page is also in [Vietnamese](https://mua-rain.fly.dev/vi). The pitch deck is a [PDF](https://mua-rain.fly.dev/deck.pdf), also kept in this repository as [`public/deck.pdf`](public/deck.pdf). It is the [web version](https://mua-rain.fly.dev/deck) printed from Chrome with the print rules in [`public/deck.css`](public/deck.css).
 
 ![A rain gauge reading 32.8 mm in Đà Nẵng above a printed payout receipt](docs/payout.png)
 
@@ -18,6 +18,12 @@ This is a devnet demo with test tokens. It is not insurance, and no vendor has b
 - Open any transfer on Solana Explorer. The memo on each payout names the cover and the rain day.
 
 A replay is labelled as a replay everywhere, including on chain (`mua:sim-payout:…`). Live payouts use `mua:payout:…`.
+
+## Asking vendors and riders
+
+No vendor or rider has been asked yet whether they want this. [mua-rain.fly.dev/hoi](https://mua-rain.fly.dev/hoi) asks four questions in Vietnamese: what work they do, what the last heavy-rain day did to their income, the most they would pay a week, and how they want to be paid. Someone can also answer for a person they asked, and those answers are counted apart.
+
+It stores the four choices, the hour, and whether the answer was given for someone else. There is no free-text field, and it does not ask for or store a name, a phone number, an address or an IP address. The survey closes after 12 January 2027. From then on the page shows the counts, including if there are none. Anyone can answer and nothing checks who they are, so the counts are unverified.
 
 ## How it works
 
@@ -44,6 +50,8 @@ The server is plain Node with no build step.
 | `POST /api/covers/:id/pay` | Sends the premium |
 | `POST /api/covers/:id/replay` | Sends the payout for a past rain day |
 | `POST /api/settle` | Pays any rain days that are owed |
+| `POST /api/answers` | `{ role, loss, pay, rail, proxy }` saves one survey answer |
+| `GET /api/answers` | Survey counts |
 
 Cities are `danang`, `hue`, `hcmc` and `hanoi`.
 
@@ -86,6 +94,12 @@ The keys go into `.env.devnet`, which git ignores.
 - Street vendors in Hồ Chí Minh City: [StreetNet International, *Weathering the Change*](https://streetnet.org.za/document/weathering-the-change-how-street-vendors-are-shaping-their-future-in-the-face-of-climate-challenges-in-asean/), 2025, Vietnam case study.
 - Outdoor workers' income: [NatCen working paper WP2026/1](https://doi.org/10.68206/wtncwp1).
 - CEP: [Sài Gòn Đầu Tư Tài Chính, 15 November 2026](https://dttc.sggp.org.vn/giup-cong-nhan-thoat-vong-xoay-tin-dung-den-post139336.html).
+- Grassroots unions in Hồ Chí Minh City: [Thanh Niên, 18 December 2026](https://thanhnien.vn/nguoi-ban-ve-so-xe-om-o-tphcm-tham-gia-nghiep-doan-mong-moi-gi-nhat-185261218142329114.htm).
+- The app-driver union and its survey: [CafeF, 15 September 2026](https://cafef.vn/tai-xe-xe-cong-nghe-o-tphcm-dang-sau-2-chu-tu-do-la-rat-nhieu-cay-dang-188260915200018203.chn).
+- Riders in the rain: [Thanh Niên, 24 May 2024](https://thanhnien.vn/vi-sao-tai-xe-xe-om-cong-nghe-so-troi-mua-185240524164840842.htm). Grab's weather surcharge: [Thanh Niên, July 2022](https://thanhnien.vn/ai-tra-phu-phi-nang-mua-cho-tai-xe-grab-1851476306.htm).
+- Rain cover sold with DANA in Indonesia: [Igloo, 29 September 2026](https://iglooinsure.com/press/igloo-dana-parametric-rain-protection-insurance-indonesia/).
+- Weather index pilot in Quảng Trị: [MSIG Vietnam, 27 November 2026](https://www.msig.com.vn/en/whats-new/msig-vietnam-and-anchor-resilience-launch-weather-index-insurance-pilot-in-quang-tri-with).
+- Heat cover for SEWA members in India: [NPR, 16 July 2025](https://www.npr.org/sections/goats-and-soda/2025/07/16/g-s1-76948/hot-temperatures-insurance-gig-workers).
 - Drivers in Hồ Chí Minh City: [Sài Gòn Giải Phóng, 10 November 2026](https://www.sggp.org.vn/be-do-an-sinh-cho-lao-dong-tu-do-bai-2-trach-nhiem-tu-nhieu-phia-post880923.html).
 - Weather index cover by Igloo and PVI: [Microinsurance Network](https://microinsurancenetwork.org/posts/index-insurance-in-vietnam-a-new-case-for-blockchain).
 - Fonts: Be Vietnam Pro and IBM Plex Mono, SIL Open Font License (texts in `public/fonts`).

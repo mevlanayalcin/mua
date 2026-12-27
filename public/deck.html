@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MƯA pitch deck</title>
-  <meta name="description" content="Rain cover for street vendors and riders in Vietnam: problem, product, price, market and founder in seven slides.">
+  <meta name="author" content="Mevlana Yalcin">
+  <meta name="description" content="Rain-day payouts for street vendors and riders in Vietnam: who loses the day, how it works, what exists, the first 100 users, the market, why Solana, the founder and what is not proven yet.">
   <meta name="theme-color" content="#06121b">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts.css">
@@ -15,8 +16,8 @@
     <div>
       <p class="mark" aria-hidden="true">MƯA<i>.</i></p>
       <h1>Rain empties the street. MƯA pays the vendor.</h1>
-      <p>When a city gets 20 mm of rain in a day, each covered street vendor or rider there gets 100,000 VND in USDC on Solana the next morning.</p>
-      <p class="by">Mevlana Yalcin. Build Station: Winter Challenge, Open Track, December 2026.<br><a href="https://mua-rain.fly.dev">mua-rain.fly.dev</a> is a devnet demo with test tokens. It is not insurance.</p>
+      <p>When a city gets 20&nbsp;mm of rain in a day, each covered street vendor or rider there gets 100,000&nbsp;VND in USDC on Solana the next morning.</p>
+      <p class="by">Mevlana Yalcin. Build Station: Winter Challenge, Open Track.<br>28 December 2026. Live devnet demo, test tokens, not insurance.<br><a href="https://mua-rain.fly.dev">mua-rain.fly.dev</a>, <a href="https://github.com/mevlanayalcin/mua">code on GitHub</a> and a <a href="https://x.com/birmorvanpir/status/2137116638524879204">49-second video</a>.</p>
     </div>
     <img src="/machine.png" alt="A rain gauge reading 32.8 mm in Đà Nẵng above a printed payout receipt" width="920" height="1281">
   </section>
@@ -24,80 +25,143 @@
   <section>
     <h2>Heavy rain takes the day’s income</h2>
     <div class="two">
-      <div><b class="figure">48 of 48</b><p>street food vendors interviewed in Hồ Chí Minh City said extreme weather had hurt their business. Typhoons and heavy rain did the most damage: customers stay home, and vendors stop selling until it ends.</p><p>The study found no weather-specific aid for them.</p><cite><a href="https://streetnet.org.za/document/weathering-the-change-how-street-vendors-are-shaping-their-future-in-the-face-of-climate-challenges-in-asean/">StreetNet International, 2025</a></cite></div>
-      <div><b class="figure">280,000 VND</b><p>is about what an outdoor worker in Vietnam’s big cities makes in a working day: 7.34 million VND a month in a 2024 survey of 396 people, over 26 days.</p><p>100,000 VND replaces about a third of it.</p><cite><a href="https://doi.org/10.68206/wtncwp1">NatCen, 2026</a></cite></div>
+      <div><b class="figure">48 of 48</b><p>street food vendors interviewed in Hồ Chí Minh City said extreme weather had hurt their business. In heavy rain customers stay home and vendors stop selling. The study found no weather-specific aid.</p><cite><a href="https://streetnet.org.za/document/weathering-the-change-how-street-vendors-are-shaping-their-future-in-the-face-of-climate-challenges-in-asean/">StreetNet International, 2025</a></cite></div>
+      <div><b class="figure">280,000 VND</b><p>is about what an outdoor worker in Vietnam’s big cities makes in a working day: 7.34 million VND a month in a 2024 survey of 396 people, over 26 days. A day without customers is a day without it.</p><cite><a href="https://doi.org/10.68206/wtncwp1">NatCen, 2026</a></cite></div>
     </div>
+    <p class="wide"><b>Riders stop too.</b> One told Thanh Niên that in rain most switch the app off and wait, and Grab Vietnam has said more drivers go offline when it rains hard.</p>
+    <cite>Thanh Niên, <a href="https://thanhnien.vn/vi-sao-tai-xe-xe-om-cong-nghe-so-troi-mua-185240524164840842.htm">May 2024</a> and <a href="https://thanhnien.vn/ai-tra-phu-phi-nang-mua-cho-tai-xe-grab-1851476306.htm">July 2022</a></cite>
   </section>
 
   <section>
-    <h2>One number decides the payout</h2>
-    <ol>
-      <li><b>Pick a city and a payout.</b> 50,000, 100,000 or 200,000 VND for every day that reaches 20 mm.</li>
-      <li><b>Pay one weekly premium.</b> Seven days of cover start a week later, so nobody can buy the night before a storm.</li>
-      <li><b>Get paid the next morning</b>, once the day’s total is in. No claim form, and a public receipt.</li>
-    </ol>
-    <table>
-      <thead><tr><th></th><th>Weather index cover by Igloo and PVI</th><th>MƯA</th></tr></thead>
-      <tbody>
-        <tr><th>For</th><td>Rice farmers in eight Mekong Delta provinces</td><td>Street vendors and riders in four cities</td></tr>
-        <tr><th>Unit</th><td>Hectare, 0.1 ha minimum</td><td>One person, one week</td></tr>
-        <tr><th>Trigger</th><td>Too little or too much rain in a growing season</td><td>One day with 20 mm</td></tr>
-      </tbody>
-    </table>
-    <cite>Igloo and PVI: 2022 pilot, from the <a href="https://microinsurancenetwork.org/posts/index-insurance-in-vietnam-a-new-case-for-blockchain">Microinsurance Network</a></cite>
+    <h2>20 mm today. 100,000 VND tomorrow.</h2>
+    <div class="split">
+      <ol>
+        <li><b>Pick a city and a payout.</b> 50,000, 100,000 or 200,000 VND for every day that reaches 20&nbsp;mm.</li>
+        <li><b>Pay one weekly premium.</b> Seven days of cover start a week later, so nobody can buy the night before a storm.</li>
+        <li><b>Get paid the next morning</b>, once the day’s total is in. There is no claim form, because the city’s rain total decides.</li>
+      </ol>
+      <div class="receipt">
+        <h3>A test payout on Solana devnet</h3>
+        <dl>
+          <div><dt>Rain day</dt><dd>28 Nov 2026, Đà Nẵng, 32.8 mm</dd></div>
+          <div><dt>Payout</dt><dd>3.85 test USDC for 100,000 VND</dd></div>
+          <div><dt>Memo</dt><dd>mua:payout:015ebf349f:2026-11-28</dd></div>
+          <div><dt>Fee</dt><dd>0.000005 SOL</dd></div>
+        </dl>
+        <cite><a href="https://explorer.solana.com/tx/4fRHSJa6326SVEbvbbdNpjWzquKX3kn7d81W1FdqdTuqNGQqchuJwtY7MGZyoUsBJhKFgLAHhg7KVC2ywG1VHfCk?cluster=devnet">Open this transaction on Solana Explorer</a></cite>
+      </div>
+    </div>
+    <p class="wide">Try it with test tokens, no wallet and no login: <a href="https://mua-rain.fly.dev">mua-rain.fly.dev</a></p>
   </section>
 
   <section>
-    <h2>A dry week is cheap. A wet week is not.</h2>
+    <h2>Ten years of rain set the price</h2>
     <div class="charts">
       <figure><figcaption><b>Hồ Chí Minh City</b>, thousand VND a week</figcaption><div class="months" data-values="17 10 6 20 79 78 70 101 156 107 36 15"></div></figure>
       <figure><figcaption><b>Đà Nẵng</b>, thousand VND a week</figcaption><div class="months" data-values="40 15 13 21 10 23 42 40 89 188 195 112"></div></figure>
     </div>
     <div class="two tight">
       <p>The price is the expected number of rain days in that week, times the payout, plus 25%. It comes from ten years of ECMWF rain data (<a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0). Shown for a 100,000 VND payout.</p>
-      <p>An average year pays out about 80% of what it collects. In Hồ Chí Minh City the years 2017 to 2025 run from 33% (2019) to 117% (2025), so the pool needs reserves or a reinsurer.</p>
+      <p>Hồ Chí Minh City gets about 24 days of 20&nbsp;mm a year and Đà Nẵng 27. An average year pays out about 80% of what it collects, but 2017 to 2025 in Hồ Chí Minh City ran from 33% to 117%. Whoever carries the risk needs reserves or a reinsurer.</p>
     </div>
   </section>
 
   <section>
-    <h2>Start with the riders of Hồ Chí Minh City</h2>
-    <div class="three">
-      <div><b class="figure">400,000</b><p>ride-hailing and delivery drivers work in the city.</p><cite><a href="https://www.sggp.org.vn/be-do-an-sinh-cho-lao-dong-tu-do-bai-2-trach-nhiem-tu-nhieu-phia-post880923.html">Sài Gòn Giải Phóng, November 2026</a></cite></div>
-      <div><b class="figure">116 USDC</b><p>is a full year of cover for one person, at 100,000 VND for each rain day.</p></div>
-      <div><b class="figure">463,000 USDC</b><p>of premium a year for every 1% of those drivers. About 93,000 is margin before costs.</p></div>
-    </div>
-    <p class="wide"><b>First channel to ask: <a href="https://cep.org.vn">CEP</a></b>, the trade-union microfinance lender based in the city. It had <a href="https://dttc.sggp.org.vn/giup-cong-nhan-thoat-vong-xoay-tin-dung-den-post139336.html">289,237 clients</a> in September 2026, and its staff were interviewed for the StreetNet study. We have not spoken yet.</p>
+    <h2>Rain cover exists, for other people</h2>
+    <table class="rivals">
+      <thead><tr><th></th><th>For</th><th>Trigger</th><th>Pays</th></tr></thead>
+      <tbody>
+        <tr><th>Igloo and DANA<small>Indonesia, 2026</small></th><td>E-wallet users, for IDR 500 at checkout</td><td>2.5 mm where the buyer is, on the day of purchase</td><td>IDR 50,000, once</td></tr>
+        <tr><th>Igloo and PVI<br>MSIG and Anchor Resilience<small>Vietnam, 2022 and 2026</small></th><td>Rice and vegetable farmers, by the hectare</td><td>Rain over a growing season, or over three days</td><td>By the hectare</td></tr>
+        <tr class="us"><th>MƯA<small>devnet demo</small></th><td>Street vendors and riders, by the person and the week</td><td>20 mm in a day across the city</td><td>100,000 VND for each rain day</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">We found none built for Vietnam’s street workers. Igloo sells through an e-wallet and says it could extend to ride-hailing platforms. MƯA bets on workers’ own unions instead. That bet is unproven.</p>
+    <cite>Checked on 28 December 2026: <a href="https://iglooinsure.com/press/igloo-dana-parametric-rain-protection-insurance-indonesia/">Igloo</a>, <a href="https://microinsurancenetwork.org/posts/index-insurance-in-vietnam-a-new-case-for-blockchain">Microinsurance Network</a>, <a href="https://www.msig.com.vn/en/whats-new/msig-vietnam-and-anchor-resilience-launch-weather-index-insurance-pilot-in-quang-tri-with">MSIG Vietnam</a></cite>
   </section>
 
   <section>
-    <h2>Why it runs on Solana</h2>
+    <h2>Plan for the first 100: two unions</h2>
+    <div>
+      <h3>The proposed pilot</h3>
+      <div class="four roles">
+        <div><b>A sponsor</b><p>pays the premium. Members pay nothing at first.</p></div>
+        <div><b>A licensed insurer</b><p>issues the policy and carries the risk.</p></div>
+        <div><b>Each union</b><p>enrols its members and explains the one rule.</p></div>
+        <div><b>MƯA</b><p>sets the price, reads the rain, pays and publishes the receipt.</p></div>
+      </div>
+    </div>
+    <div class="two tight">
+      <p><b>What it costs.</b> Grassroots unions in Hồ Chí Minh City average about 50 members, so two make 100. Four June weeks at 100,000 VND a rain day cost 31.2 million VND of premium, about 1,200 USDC. If all 28 days reached 20&nbsp;mm, 280 million VND would be owed, so an insurer has to carry it. None of the three is on board yet.</p>
+      <div>
+        <p><b>Done this way before.</b> In Quảng Trị, donors pay the premium, MSIG Vietnam issues the policy and a microfinance programme supports it locally for 120 farming households. In India, 50,000 SEWA union members pay 3.50 USD a year towards heat cover.</p>
+        <cite><a href="https://www.msig.com.vn/en/whats-new/msig-vietnam-and-anchor-resilience-launch-weather-index-insurance-pilot-in-quang-tri-with">MSIG Vietnam, 2026</a> and <a href="https://www.npr.org/sections/goats-and-soda/2025/07/16/g-s1-76948/hot-temperatures-insurance-gig-workers">NPR, 2025</a></cite>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three channels in Hồ Chí Minh City</h2>
+    <div class="four">
+      <div><b class="figure">13,000+</b><p>members of 264 grassroots unions of informal workers</p><cite><a href="https://thanhnien.vn/nguoi-ban-ve-so-xe-om-o-tphcm-tham-gia-nghiep-doan-mong-moi-gi-nhat-185261218142329114.htm">Thanh Niên, Dec 2026</a></cite></div>
+      <div><b class="figure">1,600+</b><p>members of the union for app drivers</p><cite><a href="https://cafef.vn/tai-xe-xe-cong-nghe-o-tphcm-dang-sau-2-chu-tu-do-la-rat-nhieu-cay-dang-188260915200018203.chn">CafeF, Sep 2026</a></cite></div>
+      <div><b class="figure">289,237</b><p>CEP microfinance clients, Sep 2026</p><cite><a href="https://dttc.sggp.org.vn/giup-cong-nhan-thoat-vong-xoay-tin-dung-den-post139336.html">Sài Gòn Đầu Tư Tài Chính, Nov 2026</a></cite></div>
+      <div><b class="figure">400,000</b><p>ride-hailing and delivery drivers: the market, not a channel</p><cite><a href="https://www.sggp.org.vn/be-do-an-sinh-cho-lao-dong-tu-do-bai-2-trach-nhiem-tu-nhieu-phia-post880923.html">SGGP, Nov 2026</a></cite></div>
+    </div>
+    <div class="two tight">
+      <p>The three groups overlap, and 38 of the 264 unions are inactive. Whether they would enrol members for this is untested. The unions include lottery sellers, small traders and motorbike taxi drivers. In December 2026 their chairs asked the labour federation for help paying for health insurance cards.</p>
+      <p>One person, one year, 100,000 VND a rain day: about 3.0 million VND, or 116 USDC. About 80% should go back out as payouts. As an illustration, not a forecast, 1% of the city’s app drivers is about 463,000 USDC of premium a year.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Every payout leaves a public receipt</h2>
     <div class="two">
       <div><b class="figure">0.000005 SOL</b><p>is what it costs to send a payout. Each one is about 3.85 USDC, so the fee has to be close to nothing.</p></div>
-      <div><b class="figure small"><a href="https://explorer.solana.com/tx/4fRHSJa6326SVEbvbbdNpjWzquKX3kn7d81W1FdqdTuqNGQqchuJwtY7MGZyoUsBJhKFgLAHhg7KVC2ywG1VHfCk?cluster=devnet">mua:payout:015ebf349f:2026-11-28</a></b><p>is the memo on a test payout. It names the cover and the rain day, so anyone can check a payment against the weather record.</p></div>
+      <div><b class="figure small"><a href="https://explorer.solana.com/tx/4fRHSJa6326SVEbvbbdNpjWzquKX3kn7d81W1FdqdTuqNGQqchuJwtY7MGZyoUsBJhKFgLAHhg7KVC2ywG1VHfCk?cluster=devnet">mua:payout:015ebf349f:2026-11-28</a></b><p>is the memo on a test payout. It names the cover and the rain day, so a sponsor or a union can check every payment against the weather record without asking us.</p></div>
     </div>
-    <p class="wide"><b>Working today on devnet:</b> live rain in four cities, prices, premiums, daily settlement, and payouts you can open on Solana Explorer. The code is <a href="https://github.com/mevlanayalcin/mua">open source</a>. Our server still decides and signs each payout. The next build step is moving that decision into a Solana program.</p>
+    <div class="wide">
+      <p><b>Working today on devnet:</b> live rain in four cities, prices, premiums, daily settlement, and payouts anyone can open on Solana Explorer.</p>
+      <p><b>Planned:</b> members receive đồng in a bank account or e-wallet through an existing cash-out provider, while the pool and the receipts stay on Solana. That part is not built and no provider is chosen.</p>
+    </div>
   </section>
 
   <section>
-    <h2>Who is building it, and what is missing</h2>
+    <h2>I build software that checks claims</h2>
     <div class="two">
       <div>
-        <h3>Mevlana Yalcin</h3>
-        <p>I work alone with AI coding tools, from outside Vietnam. I published three other Solana projects in December 2026:</p>
+        <p>I’m Mevlana Yalcin, a solo engineer in Ankara, Türkiye. My work is open-source software that checks AI output against its sources: an answer either matches the record or it fails.</p>
+        <p>MƯA applies the same rule to rain: read the data, apply one rule, publish the receipt. I built it with AI coding tools.</p>
+        <p>I am not in Vietnam and I am not an insurer, so the pilot depends on a licensed insurer and a local union.</p>
+        <p>X: <a href="https://x.com/birmorvanpir">@birmorvanpir</a>. GitHub: <a href="https://github.com/mevlanayalcin">mevlanayalcin</a>.</p>
+      </div>
+      <div>
+        <h3>Built in December 2026</h3>
         <ul>
+          <li><a href="https://github.com/mevlanayalcin/mua">MƯA</a>, the product in this deck, 30 tests</li>
           <li><a href="https://github.com/mevlanayalcin/clearpay-solana">ClearPay</a>, a checkout priced in local currency</li>
           <li><a href="https://github.com/mevlanayalcin/squadguard">SquadGuard</a>, a monitor for shared treasuries</li>
           <li><a href="https://github.com/mevlanayalcin/tailproof">TailProof</a>, an audit of past trades</li>
         </ul>
-        <p>Reach me on X: <a href="https://x.com/birmorvanpir">@birmorvanpir</a></p>
+        <h3>Why this idea</h3>
+        <p>A public rain number decides who is paid, so there is no claim to file and nobody has to judge one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What we must prove next</h2>
+    <div class="two proof">
+      <div>
+        <p><b>Nobody has been asked.</b> No vendor, rider or union has spoken with us. A four-question survey in Vietnamese opened on 28 December at <a href="https://mua-rain.fly.dev/hoi">mua-rain.fly.dev/hoi</a>. Its counts go on that page after 12 January, even at zero.</p>
+        <p><b>The price may be too high.</b> In Hồ Chí Minh City a year at 100,000 VND a rain day is about 3.4% of the income on page 2. What members would pay themselves is untested.</p>
+        <p><b>No sponsor, no insurer, no legal review.</b> This is a devnet prototype. It is not insurance, and real money needs all three.</p>
       </div>
       <div>
-        <h3>Before anyone pays real money</h3>
-        <ol>
-          <li><b>Ask 20 vendors and riders</b> which trigger and price they would buy. No interviews yet.</li>
-          <li><b>Find a partner in Vietnam</b> and a licensed insurer, and get a legal review. Not started.</li>
-          <li><b>Run a small sponsored pilot</b> with real USDC in one market or rider group.</li>
-        </ol>
+        <p><b>One reading for a whole city.</b> The rain figure is a weather model on a grid of about 9 km. A street can flood while the city reads 15&nbsp;mm.</p>
+        <p><b>Our server signs the payouts.</b> The receipts are public, but the rule does not run in a Solana program yet. That is the next build step.</p>
+        <h3>The ask</h3>
+        <p class="ask">One introduction: a grassroots union or vendor group in Hồ Chí Minh City whose members would answer four questions.</p>
       </div>
     </div>
   </section>

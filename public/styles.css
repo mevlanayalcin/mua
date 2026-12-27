@@ -164,6 +164,21 @@ form .note, .actions .note { margin: 0; }
 .limits b { color: var(--ink); }
 footer { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 26px 0 48px; border-top: 1px solid var(--line); font-size: 15px; color: var(--mute); }
 
+/* Survey */
+.ask { padding: 40px 0 56px; }
+.ask > * { max-width: 640px; }
+.ask form { gap: 34px; margin-top: 34px; }
+fieldset { display: grid; gap: 8px; min-width: 0; border: 0; padding: 0; }
+legend { padding-bottom: 8px; font-weight: 800; font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; }
+legend span { margin-right: 10px; font: 600 16px var(--mono); color: var(--rain); }
+.pick { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border: 1px solid #4b7080; border-radius: 5px; font-weight: 400; font-size: 17px; cursor: pointer; }
+.pick input { flex: none; width: 20px; height: 20px; padding: 0; accent-color: var(--rain); }
+.pick:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--type); font-weight: 600; }
+.pick:has(:focus-visible) { outline: 3px solid var(--rain); outline-offset: 3px; }
+.ask .error { padding: 0; color: var(--lamp); }
+.done { margin-top: 34px; }
+.done .cta { margin-top: 24px; }
+
 @media (max-width: 1080px) {
   .bar nav { display: none; }
   .hero, .desk { grid-template-columns: 1fr; gap: 36px; }

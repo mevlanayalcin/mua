@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MƯA hỏi: ngày mưa to, bạn mất bao nhiêu thu nhập?</title>
+  <meta name="description" content="Bốn câu hỏi, khoảng 30 giây, dành cho người bán hàng rong và tài xế: ngày mưa to bạn mất bao nhiêu thu nhập? Đây là khảo sát, không bán gì, không hỏi tên.">
+  <meta name="theme-color" content="#06121b">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mua-rain.fly.dev/hoi">
+  <meta property="og:title" content="Ngày mưa to, bạn mất bao nhiêu thu nhập?">
+  <meta property="og:description" content="Bốn câu hỏi, khoảng 30 giây, dành cho người bán hàng rong và tài xế. Đây là khảo sát, không bán gì, không hỏi tên.">
+  <meta property="og:image" content="https://mua-rain.fly.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/BeVietnamPro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BeVietnamPro-800-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/vi">MƯA<i>.</i></a>
+    <span class="label">Khảo sát. Không bán gì. Không hỏi tên.</span>
+    <a class="source" href="/vi">MƯA là gì?</a>
+  </header>
+
+  <main class="ask">
+    <h1>Ngày mưa to, bạn mất bao nhiêu thu nhập?</h1>
+    <p class="lede">Tôi là Mevlana, người làm dự án MƯA. Tôi muốn biết nếu mỗi ngày mưa to được nhận một khoản tiền thì người bán hàng rong và tài xế có đỡ khó khăn hơn không. Chỉ có bốn câu hỏi, mất khoảng 30 giây. Đây là khảo sát: tôi không bán gì, không hỏi tên, không hỏi số điện thoại.</p>
+
+    <form id="ask" novalidate>
+      <fieldset data-q="role">
+        <legend><span>1</span>Bạn làm nghề gì?</legend>
+        <label class="pick"><input type="radio" name="role" value="vendor">Bán hàng rong, bán quán vỉa hè</label>
+        <label class="pick"><input type="radio" name="role" value="trader">Bán vé số, buôn bán nhỏ</label>
+        <label class="pick"><input type="radio" name="role" value="driver">Tài xế công nghệ, xe ôm, giao hàng</label>
+        <label class="pick"><input type="radio" name="role" value="outdoor">Việc ngoài trời khác</label>
+        <label class="pick"><input type="radio" name="role" value="none">Không làm các việc trên</label>
+      </fieldset>
+
+      <fieldset data-q="loss">
+        <legend><span>2</span>Lần gần nhất trời mưa to vào ngày bạn đi làm, thu nhập hôm đó thế nào?</legend>
+        <label class="pick"><input type="radio" name="loss" value="same">Như mọi ngày, hoặc cao hơn</label>
+        <label class="pick"><input type="radio" name="loss" value="under_half">Giảm chưa tới một nửa</label>
+        <label class="pick"><input type="radio" name="loss" value="over_half">Giảm hơn một nửa</label>
+        <label class="pick"><input type="radio" name="loss" value="nothing">Không kiếm được đồng nào</label>
+        <label class="pick"><input type="radio" name="loss" value="unknown">Tôi không nhớ</label>
+      </fieldset>
+
+      <fieldset data-q="pay">
+        <legend><span>3</span>Giả sử mỗi ngày thành phố mưa to (từ 20 mm trở lên) bạn được nhận 100.000 đồng. Vào mùa mưa, bạn sẵn sàng trả nhiều nhất bao nhiêu mỗi tuần để được nhận khoản đó?</legend>
+        <label class="pick"><input type="radio" name="pay" value="0">Không trả</label>
+        <label class="pick"><input type="radio" name="pay" value="20000">20.000 đồng</label>
+        <label class="pick"><input type="radio" name="pay" value="40000">40.000 đồng</label>
+        <label class="pick"><input type="radio" name="pay" value="80000">80.000 đồng</label>
+        <label class="pick"><input type="radio" name="pay" value="more">Hơn 80.000 đồng</label>
+      </fieldset>
+
+      <fieldset data-q="rail">
+        <legend><span>4</span>Bạn muốn nhận tiền bằng cách nào?</legend>
+        <label class="pick"><input type="radio" name="rail" value="bank">Chuyển khoản ngân hàng</label>
+        <label class="pick"><input type="radio" name="rail" value="ewallet">Ví điện tử (MoMo, ZaloPay...)</label>
+        <label class="pick"><input type="radio" name="rail" value="union">Tiền mặt qua nghiệp đoàn, hội hoặc tổ</label>
+        <label class="pick"><input type="radio" name="rail" value="usdc">USDC vào ví tiền mã hóa</label>
+        <label class="pick"><input type="radio" name="rail" value="other">Cách khác</label>
+      </fieldset>
+
+      <label class="pick"><input type="checkbox" name="proxy">Tôi trả lời thay cho một người mà tôi đã hỏi</label>
+
+      <p class="error" id="ask-error" role="alert" hidden></p>
+      <button class="cta" type="submit">Gửi câu trả lời</button>
+    </form>
+
+    <div class="done" id="thanks" hidden>
+      <h2 tabindex="-1">Cảm ơn bạn.</h2>
+      <p class="intro">Câu trả lời đã được ghi lại. Kết quả sẽ được đăng ở trang này sau ngày 12/1/2027.</p>
+      <p class="intro">Bạn quen người bán hàng rong hay tài xế nào khác? Nhờ bạn gửi cho họ trang này: <b>mua-rain.fly.dev/hoi</b></p>
+      <button class="cta" id="again" type="button">Trả lời thay cho một người khác</button>
+    </div>
+
+    <div class="done" id="results" hidden>
+      <h2>Khảo sát đã kết thúc ngày 12/1/2027</h2>
+      <p class="intro" id="results-total"></p>
+      <p class="note">Ai cũng có thể trả lời và không ai kiểm tra danh tính, nên đây là những con số chưa được kiểm chứng.</p>
+      <div id="results-tables"></div>
+    </div>
+
+    <p class="note" lang="en">In English: four questions for street vendors and riders in Vietnam about what a heavy-rain day costs them. It is research for <a href="/">MƯA</a>. Nothing is for sale, and no name or phone number is asked for. Counts are published here after 12 January 2027. Anyone can answer, so they are unverified.</p>
+  </main>
+
+  <footer>
+    <span><a href="/vi">MƯA là gì?</a></span>
+    <span>Bản demo trên Solana devnet. Không phải bảo hiểm.</span>
+    <span><a href="https://github.com/mevlanayalcin/mua">Mã nguồn, giấy phép MIT</a></span>
+  </footer>
+  <script src="/hoi.js" type="module"></script>
+</body>
+</html>

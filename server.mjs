@@ -10,6 +10,7 @@ import * as store from './lib/store.mjs';
 import * as chain from './lib/solana.mjs';
 import { dailyTotals, getBoard, getQuote, triggerDays, warmWeather } from './lib/weather.mjs';
 import { createSettlement } from './lib/settlement.mjs';
+import { createAnswers } from './lib/answers.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -17,13 +18,14 @@ const PORT = Number(process.env.PORT || 3000);
 const REQUESTS_PER_HOUR = 90;
 const SETTLE_EVERY_MS = 30 * 60_000;
 const POOL_FRESH_MS = 30_000;
-const PAGES = { '/': '/index.html', '/vi': '/vi.html', '/deck': '/deck.html' };
+const PAGES = { '/': '/index.html', '/vi': '/vi.html', '/deck': '/deck.html', '/hoi': '/hoi.html' };
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf',
 };
 
 const settlement = createSettlement({ chain, store, dailyTotals, triggerDays });
+const answers = createAnswers();
 const started = Date.now();
 const requests = new Map();
 let pool = null;
@@ -71,6 +73,8 @@ const routes = {
   'GET /api/receipts': (q) => ({ items: store.getFeed(Math.min(50, Number(q.get('limit')) || 12)).map(withLinks), lastSettlement: settlement.lastRun() }),
   'GET /api/verify': (q) => chain.verifySignature(q.get('signature') || ''),
   'POST /api/settle': () => settlement.settleAll(),
+  'GET /api/answers': () => answers.summary(),
+  'POST /api/answers': async (q, req) => answers.add(await readBody(req)),
   'POST /api/covers': async (q, req) => {
     const body = await readBody(req);
     const { record, usdVnd, ...quote } = await getQuote(body.city, Number(body.payoutVnd));
@@ -87,7 +91,7 @@ const coverActions = {
 };
 
 function send(req, res, status, type, body, cache) {
-  const compress = body.length > 1024 && /gzip/.test(req.headers['accept-encoding'] || '') && !/^(image\/png|font)/.test(type);
+  const compress = body.length > 1024 && /gzip/.test(req.headers['accept-encoding'] || '') && !/^(image\/png|font|application\/pdf)/.test(type);
   const payload = compress ? zlib.gzipSync(body) : body;
   res.writeHead(status, {
     'Content-Type': type,
@@ -95,9 +99,12 @@ function send(req, res, status, type, body, cache) {
     'Cache-Control': cache,
     Vary: 'Accept-Encoding',
     'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'",
+    // The browser's PDF viewer shows the deck in a frame of its own, so the page rules stay off that one file.
+    ...(type === MIME['.pdf'] ? { 'Content-Disposition': 'inline; filename="MUA-pitch-deck.pdf"' } : {
+      'X-Frame-Options': 'DENY',
+      'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'",
+    }),
     ...(compress && { 'Content-Encoding': 'gzip' }),
   });
   res.end(req.method === 'HEAD' ? undefined : payload);

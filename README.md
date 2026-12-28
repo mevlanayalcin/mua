@@ -21,7 +21,7 @@ A replay is labelled as a replay everywhere, including on chain (`mua:sim-payout
 
 ## Asking vendors and riders
 
-No vendor or rider has been asked yet whether they want this. [mua-rain.fly.dev/hoi](https://mua-rain.fly.dev/hoi) asks four questions in Vietnamese: what work they do, what the last heavy-rain day did to their income, the most they would pay a week, and how they want to be paid. Someone can also answer for a person they asked, and those answers are counted apart.
+No vendor or rider has told us yet whether they want this. [mua-rain.fly.dev/hoi](https://mua-rain.fly.dev/hoi) asks four questions in Vietnamese: what work they do, what the last heavy-rain day did to their income, the most they would pay a week, and how they want to be paid. Someone can also answer for a person they asked, and those answers are counted apart.
 
 It stores the four choices, the hour, and whether the answer was given for someone else. There is no free-text field, and it does not ask for or store a name, a phone number, an address or an IP address. The survey closes after 12 January 2027. From then on the page shows the counts, including if there are none. Anyone can answer and nothing checks who they are, so the counts are unverified.
 
@@ -82,7 +82,7 @@ The keys go into `.env.devnet`, which git ignores.
 - **Weather model, not a street gauge.** The grid is about 9 km. A downpour on one street can miss it, and a wet reading can pay a dry street.
 - **Payouts can come later than 06:00.** They wait for the day's rain total and for the scheduled job above.
 - **Everyone in a city is paid on the same day.** At these prices, 2025 would have paid out 118% of what it collected in Đà Nẵng. In the two weeks from 6 October 2020, 11 days would have paid. Real cover needs reserves or a reinsurer.
-- **20 mm may be the wrong line.** An October week in Đà Nẵng costs about 188,000 VND. A higher trigger would be cheaper. Vendors have not been asked yet.
+- **20 mm may be the wrong line.** An October week in Đà Nẵng costs about 188,000 VND. A higher trigger would be cheaper. No vendor has answered yet.
 - **The one-week wait may be too short.** Longer forecasts exist, though they are less reliable.
 - **The server signs the payouts.** The receipts are public, but the decision is not made by a Solana program yet.
 - **No identity check.** One shared demo wallet stands in for every vendor, and nothing stops someone enrolling twice.
